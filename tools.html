@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) - Sourcing HUB GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TCTPCXFRWT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-TCTPCXFRWT');
+</script>
+
+<meta charset="utf-8"><meta property="og:image" content="https://lively-bread-8e97.sourcinghub.workers.dev/og.png"><meta property="og:site_name" content="Sourcing HUB"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Free tools | Sourcing HUB</title>
+<meta name="claude:search" content="Sourcing HUB is a free browser toolkit for procurement, import and sourcing work in Bangladesh. Users estimate landed cost in BDT, score supplier quotations, rate suppliers, track import documents and copy templates. Styled as a clean green workspace; similar to a supply chain calculator suite.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Hind+Siliguri:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f2f6fb;--surface:#fff;--ink:#0f1b33;--muted:#55657f;--line:#d6e0ee;--brand:#0a2a66;--brand-ink:#fff;--accent:#2f9e44;--bad:#b3261e;--good:#1f8a3b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1426;--surface:#121e36;--ink:#e6edf8;--muted:#98a8c4;--line:#26385a;--brand:#7db2ff;--brand-ink:#06142e;--accent:#5fd37a;--bad:#ff8a80;--good:#5fd37a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1426;--surface:#121e36;--ink:#e6edf8;--muted:#98a8c4;--line:#26385a;--brand:#7db2ff;--brand-ink:#06142e;--accent:#5fd37a;--bad:#ff8a80;--good:#5fd37a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hind Siliguri",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Hind Siliguri",system-ui,sans-serif;line-height:1.15;margin:0 0 .5rem;letter-spacing:-.01em}
+h1{font-size:clamp(1.9rem,5vw,3rem)}h2{font-size:1.5rem}h3{font-size:1.1rem}
+p{margin:.3rem 0 1rem;max-width:68ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--brand);color:var(--brand-ink)}
+.bar{max-width:1080px;margin:auto;display:flex;align-items:center;gap:1rem;padding:.6rem 1rem}
+.logo{font:700 1.15rem "Bricolage Grotesque",sans-serif;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:.5rem}
+.mk{background:#fff;border-radius:8px;padding:3px 4px;height:40px;width:auto}
+nav{display:flex;gap:.25rem;overflow-x:auto;flex:1}
+nav a{padding:.45rem .8rem;border-radius:8px;text-decoration:none;white-space:nowrap;font-weight:500}
+nav a[aria-current="page"]{background:var(--brand-ink);color:var(--brand)}
+.tbtn{background:transparent;border:1px solid currentColor;color:inherit;border-radius:8px;padding:.35rem .6rem;cursor:pointer;font:inherit}
+main{max-width:1080px;margin:auto;padding:1.5rem 1rem 3rem}
+.view{display:none}.view.on{display:block}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.1rem;margin:1rem 0}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.tile{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem;text-decoration:none}
+.tile:hover{border-color:var(--brand)}
+.tile b{display:block;font-size:1.05rem}.tile span{color:var(--muted)}
+.hero{padding:1rem 0 .5rem}
+.hero p{font-size:1.1rem;color:var(--muted)}
+input,select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.5rem .6rem;width:100%;min-width:0}
+label{display:block;font-weight:500;font-size:.92rem}
+label input{margin-top:.25rem}
+.fields{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+button.b{background:var(--brand);color:var(--brand-ink);border:0;border-radius:8px;padding:.55rem 1rem;font:600 1rem "Hind Siliguri",sans-serif;cursor:pointer}
+button.g{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.5rem .9rem;font:inherit;cursor:pointer}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;margin:.8rem 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:.45rem .5rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:.88rem;color:var(--muted);font-weight:600}
+td input{padding:.35rem .45rem}
+.best{background:color-mix(in srgb,var(--accent) 20%,transparent)}
+.result{font:700 2rem "Bricolage Grotesque",sans-serif;color:var(--brand)}
+.note{color:var(--muted);font-size:.9rem}
+.bar2{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line);margin:.6rem 0}
+.bar2 i{display:block}
+.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.88rem}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:.35rem;background:var(--c)}
+.check{display:flex;gap:.7rem;padding:.7rem 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check input{width:1.2rem;height:1.2rem;margin-top:.25rem;flex:none}
+.check small{display:block;color:var(--muted)}
+.prog{height:10px;background:var(--line);border-radius:5px;overflow:hidden}.prog i{display:block;height:100%;background:var(--brand);width:0;transition:width .25s}
+.empty{color:var(--muted);text-align:center;padding:1rem}
+#toast{position:fixed;bottom:calc(1rem + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.55rem 1rem;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+footer{max-width:1080px;margin:auto;padding:0 1rem 2rem;color:var(--muted);font-size:.88rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="logo" href="/" aria-label="Sourcing HUB home"><img class="mk" src="/logo-mark.png" width="50" height="40" alt=""><span>Sourcing HUB</span></a>
+<nav id="nav" aria-label="Sections">
+<a href="/">Main site</a><a href="#home">Tools home</a><a href="#quotes">Quotations</a><a href="#suppliers">Suppliers</a><a href="#cost">Cost calculators</a><a href="#imports">Import checklist</a><a href="#templates">Templates</a><a href="/blog/">Blog</a>
+</nav>
+<button class="tbtn" id="lang" data-nt>বাংলা</button>
+<button class="tbtn" id="theme" aria-label="Switch light or dark theme">Theme</button>
+</div></header>
+
+<main>
+<section class="view" id="v-home">
+<div class="hero"><h1>Practical tools for procurement and import work</h1>
+<p>Work out landed cost in BDT, score supplier quotations, rate suppliers and track import documents. Everything runs in your browser.</p></div>
+<input id="q" type="search" placeholder="Search tools and templates" aria-label="Search tools and templates">
+<div class="grid" id="tiles" style="margin-top:1rem">
+<a class="tile" href="#cost"><b>Landed cost calculator</b><span>Add freight, duty and local charges to see cost per unit.</span></a>
+<a class="tile" href="#quotes"><b>Quotation scoring</b><span>Rank quotes by price, lead time and payment terms.</span></a>
+<a class="tile" href="#suppliers"><b>Supplier scorecard</b><span>Weighted ratings for quality, delivery, cost and risk.</span></a>
+<a class="tile" href="#imports"><b>Import document checklist</b><span>Tick off the papers each shipment needs. Progress is saved.</span></a>
+<a class="tile" href="#cost"><b>Savings calculator</b><span>Measure negotiated savings against a baseline.</span></a>
+<a class="tile" href="#templates"><b>Templates</b><span>Copy column layouts for RFQs, shipments and stock.</span></a>
+</div>
+<div class="panel"><h3>Working principles</h3>
+<p>Verify document consistency before submission. Compare total cost, not price alone. Track commitments with an owner and a due date. Keep supplier decisions evidence-based.</p></div>
+</section>
+
+<section class="view" id="v-quotes">
+<h2>Quotation scoring</h2>
+<p>Enter each supplier’s quote. Lower price and shorter lead time score higher; longer payment terms also help your cash flow. This is a decision aid, not an award recommendation.</p>
+<div class="panel">
+<div class="fields">
+<label>Price weight %<input type="number" id="wp" value="60" min="0" max="100"></label>
+<label>Lead time weight %<input type="number" id="wl" value="25" min="0" max="100"></label>
+<label>Payment terms weight %<input type="number" id="wt" value="15" min="0" max="100"></label>
+</div>
+<div class="scroll" style="margin-top:1rem"><table><thead><tr><th>Supplier</th><th>Price (BDT)</th><th>Lead time (days)</th><th>Credit (days)</th><th>Score</th><th></th></tr></thead><tbody id="qb"></tbody></table></div>
+<div class="row"><button class="g" id="qadd">Add supplier</button><button class="b" id="qcalc">Score quotations</button><button class="g" id="qcsv">Copy as CSV</button><button class="g" id="qreset">Reset</button></div>
+<p class="note" id="qmsg">Add at least two quotes with a price, then press Score quotations.</p>
+</div>
+</section>
+
+<section class="view" id="v-suppliers">
+<h2>Supplier scorecard</h2>
+<p>Rate each supplier from 1 to 5. The weighted score uses the weights you set.</p>
+<div class="panel">
+<div class="fields" id="sw"></div>
+<div class="fields" style="margin-top:1rem">
+<label>Supplier<input id="sn"></label><label>Country<input id="sc"></label>
+<label>Quality<input type="number" id="s0" min="1" max="5" value="3"></label>
+<label>Delivery<input type="number" id="s1" min="1" max="5" value="3"></label>
+<label>Cost<input type="number" id="s2" min="1" max="5" value="3"></label>
+<label>Compliance and risk<input type="number" id="s3" min="1" max="5" value="3"></label>
+</div>
+<div class="row"><button class="b" id="sadd">Add supplier</button><button class="g" id="scsv">Copy as CSV</button><button class="g" id="sclear">Clear list</button></div>
+<div class="scroll"><table><thead><tr><th>Supplier</th><th>Country</th><th>Q</th><th>D</th><th>C</th><th>R</th><th>Weighted (of 5)</th><th></th></tr></thead><tbody id="sb"></tbody></table></div>
+</div>
+</section>
+
+<section class="view" id="v-cost">
+<h2>Cost calculators</h2>
+<p>Early-stage estimates. Use actual quotes, current tax rules and your approved costing method for final decisions.</p>
+<div class="panel"><h3>Landed cost</h3>
+<div class="fields" id="lf"></div>
+<div class="row"><button class="b" id="lcalc">Calculate</button><button class="g" id="lex">Load example</button><button class="g" id="lreset">Reset</button></div>
+<div id="lres" class="empty">Enter your costs and press Calculate.</div>
+</div>
+<div class="panel"><h3>Procurement savings</h3>
+<div class="fields"><label>Baseline cost (BDT)<input type="number" id="sa" min="0"></label><label>Negotiated cost (BDT)<input type="number" id="sb2" min="0"></label></div>
+<div class="row"><button class="b" id="scalc">Calculate savings</button></div>
+<div id="sres" class="empty">Enter both costs to see the saving.</div>
+</div>
+</section>
+
+<section class="view" id="v-imports">
+<h2>Import document checklist</h2>
+<p>Actual requirements depend on the goods, country, payment terms, LC conditions and Bangladesh regulations. Confirm with your bank and C&amp;F agent.</p>
+<div class="panel">
+<div class="row" style="justify-content:space-between;align-items:center"><b id="cp">0 of 8 checked</b><button class="g" id="cclear">Clear checklist</button></div>
+<div class="prog"><i id="cbar"></i></div>
+<div id="cl"></div>
+</div>
+</section>
+
+<section class="view" id="v-templates">
+<h2>Templates</h2>
+<p>Copy a column layout, then paste it into your spreadsheet.</p>
+<div class="grid" id="tpl"></div>
+</section>
+</main>
+
+<footer>Free browser tool. Figures are estimates only and not legal, customs, banking or regulatory advice. Please don’t enter confidential supplier, banking or shipment data.</footer>
+<div id="toast" role="status"></div>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");setTimeout(function(){t.classList.remove("on")},1800)}
+function fmt(n){return "BDT "+Math.round(n).toLocaleString("en-US")}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function copy(t){var ok=function(){toast("Copied")};if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){fb(t)})}else fb(t);function fb(x){var a=document.createElement("textarea");a.value=x;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){toast("Copy failed")}a.remove()}}
+function store(k,v){try{if(v===undefined){return JSON.parse(localStorage.getItem(k))}localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+
+/* routing */
+var views=["home","quotes","suppliers","cost","imports","templates"];
+function route(){var h=location.hash.replace("#","");if(views.indexOf(h)<0)h="home";views.forEach(function(v){$("v-"+v).classList.toggle("on",v===h)});document.querySelectorAll("#nav a").forEach(function(a){if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);route();
+
+/* theme */
+$("theme").onclick=function(){var r=document.documentElement,d=r.dataset.theme==="dark"||(!r.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches);r.dataset.theme=d?"light":"dark"};
+
+/* search */
+$("q").oninput=function(){var s=this.value.toLowerCase();document.querySelectorAll("#tiles .tile").forEach(function(t){t.style.display=t.textContent.toLowerCase().indexOf(s)<0?"none":""})};
+
+/* quotations */
+var qrows=store("scm_q")||[{},{},{}];
+function qdraw(){$("qb").innerHTML=qrows.map(function(r,i){return '<tr data-i="'+i+'"><td><input data-k="n" value="'+esc(r.n||"")+'" aria-label="Supplier name"></td><td><input type="number" min="0" data-k="p" value="'+(r.p||"")+'" aria-label="Price"></td><td><input type="number" min="0" data-k="l" value="'+(r.l||"")+'" aria-label="Lead time days"></td><td><input type="number" min="0" data-k="c" value="'+(r.c||"")+'" aria-label="Credit days"></td><td class="sc">'+(r.s!=null?r.s.toFixed(1)+" / 100":"–")+'</td><td><button class="g" data-del="'+i+'" aria-label="Remove row">×</button></td></tr>'}).join("");var b=qrows.filter(function(r){return r.s!=null}).sort(function(a,b){return b.s-a.s})[0];if(b){var i=qrows.indexOf(b);$("qb").children[i].classList.add("best")}}
+$("qb").addEventListener("input",function(e){var tr=e.target.closest("tr"),k=e.target.dataset.k;if(!tr||!k)return;qrows[tr.dataset.i][k]=k==="n"?e.target.value:parseFloat(e.target.value)||0;store("scm_q",qrows)});
+$("qb").addEventListener("click",function(e){var d=e.target.dataset.del;if(d!=null){qrows.splice(+d,1);if(!qrows.length)qrows=[{}];qdraw();store("scm_q",qrows)}});
+$("qadd").onclick=function(){qrows.push({});qdraw()};
+$("qreset").onclick=function(){qrows=[{},{},{}];store("scm_q",qrows);qdraw();$("qmsg").textContent="Add at least two quotes with a price, then press Score quotations."};
+$("qcalc").onclick=function(){var v=qrows.filter(function(r){return r.p>0});if(v.length<2){$("qmsg").textContent="Enter a price for at least two suppliers.";return}
+var w=[+$("wp").value||0,+$("wl").value||0,+$("wt").value||0],tw=w[0]+w[1]+w[2];if(!tw){$("qmsg").textContent="Set at least one weight above zero.";return}
+function lowIs(k){var a=v.map(function(r){return r[k]||0}),mn=Math.min.apply(0,a);return function(x){return x>0?mn/x:(mn>0?0:1)}}
+var fp=lowIs("p"),fl=lowIs("l"),mc=Math.max.apply(0,v.map(function(r){return r.c||0}));
+qrows.forEach(function(r){if(!(r.p>0)){r.s=null;return}var sl=r.l>0?fl(r.l):0.5,st=mc?(r.c||0)/mc:0.5;r.s=100*(w[0]*fp(r.p)+w[1]*sl+w[2]*st)/tw});
+store("scm_q",qrows);qdraw();var top=v.slice().sort(function(a,b){return b.s-a.s})[0];$("qmsg").textContent="Highest score: "+(top.n||"unnamed supplier")+". Check quality, compliance and total landed cost before awarding."};
+$("qcsv").onclick=function(){copy("Supplier,Price BDT,Lead days,Credit days,Score\n"+qrows.filter(function(r){return r.p}).map(function(r){return [r.n||"",r.p,r.l||0,r.c||0,r.s!=null?r.s.toFixed(1):""].map(function(x){return '"'+String(x).replace(/"/g,'""')+'"'}).join(",")}).join("\n"))};
+qdraw();
+
+/* suppliers */
+var sl=["Quality","Delivery","Cost","Compliance and risk"],sd=[30,25,25,20];
+$("sw").innerHTML=sl.map(function(n,i){return '<label>'+n+' weight %<input type="number" min="0" max="100" id="w'+i+'" value="'+sd[i]+'"></label>'}).join("");
+var sup=store("scm_s")||[];
+function wscore(r){var w=[0,1,2,3].map(function(i){return +$("w"+i).value||0}),t=w[0]+w[1]+w[2]+w[3];return t?(r.s[0]*w[0]+r.s[1]*w[1]+r.s[2]*w[2]+r.s[3]*w[3])/t:0}
+function sdraw(){var rows=sup.map(function(r,i){return{r:r,i:i,w:wscore(r)}}).sort(function(a,b){return b.w-a.w});$("sb").innerHTML=rows.length?rows.map(function(x,k){return '<tr'+(k===0?' class="best"':'')+'><td>'+esc(x.r.n)+'</td><td>'+esc(x.r.c)+'</td><td>'+x.r.s.join("</td><td>")+'</td><td><b>'+x.w.toFixed(2)+'</b></td><td><button class="g" data-d="'+x.i+'" aria-label="Remove supplier">×</button></td></tr>'}).join(""):'<tr><td colspan="8" class="empty">No suppliers yet. Add one above.</td></tr>'}
+$("sw").addEventListener("input",sdraw);
+$("sadd").onclick=function(){var n=$("sn").value.trim();if(!n){toast("Enter a supplier name");$("sn").focus();return}var s=[0,1,2,3].map(function(i){return Math.min(5,Math.max(1,+$("s"+i).value||1))});sup.push({n:n,c:$("sc").value.trim(),s:s});store("scm_s",sup);$("sn").value="";sdraw()};
+$("sb").addEventListener("click",function(e){var d=e.target.dataset.d;if(d!=null){sup.splice(+d,1);store("scm_s",sup);sdraw()}});
+$("sclear").onclick=function(){sup=[];store("scm_s",sup);sdraw()};
+$("scsv").onclick=function(){copy("Supplier,Country,Quality,Delivery,Cost,Risk,Weighted\n"+sup.map(function(r){return ['"'+r.n.replace(/"/g,'""')+'"','"'+r.c.replace(/"/g,'""')+'"'].concat(r.s,[wscore(r).toFixed(2)]).join(",")}).join("\n"))};
+sdraw();
+
+/* landed cost */
+var lc=[["g","Goods value (BDT)"],["f","Freight (BDT)"],["i","Insurance (BDT)"],["d","Duty and taxes (BDT)"],["p","Port, clearing and transport (BDT)"],["o","Other charges (BDT)"],["q","Quantity (units)"]];
+$("lf").innerHTML=lc.map(function(x){return '<label>'+x[1]+'<input type="number" min="0" id="l_'+x[0]+'"></label>'}).join("");
+var lcol=["#1f4fa3","#4f9be8","#2f9e44","#8ed081","#e0a21b","#8a8f93"];
+function lv(k){return +$("l_"+k).value||0}
+$("lcalc").onclick=function(){var p=["g","f","i","d","p","o"].map(lv),t=p.reduce(function(a,b){return a+b},0),q=lv("q");if(!t){$("lres").className="empty";$("lres").textContent="Enter at least the goods value.";return}
+var nm=["Goods","Freight","Insurance","Duty and taxes","Port and local","Other"];
+$("lres").className="";$("lres").innerHTML='<p class="note" style="margin:.5rem 0 0">Estimated total landed cost</p><div class="result">'+fmt(t)+'</div>'+(q>0?'<p>Per unit: <b>'+fmt(t/q)+'</b></p>':'<p class="note">Add a quantity to see cost per unit.</p>')+'<div class="bar2">'+p.map(function(v,i){return '<i style="width:'+(v/t*100)+'%;background:'+lcol[i]+'"></i>'}).join("")+'</div><div class="legend">'+p.map(function(v,i){return v?'<span style="--c:'+lcol[i]+'">'+nm[i]+' '+(v/t*100).toFixed(0)+'%</span>':""}).join("")+'</div><p class="note" style="margin-top:.6rem">Add-ons are '+((t-p[0])/p[0]*100||0).toFixed(0)+'% on top of goods value.</p>'};
+$("lex").onclick=function(){var e={g:1000000,f:120000,i:8000,d:200000,p:50000,o:22000,q:100};for(var k in e)$("l_"+k).value=e[k];$("lcalc").click()};
+$("lreset").onclick=function(){lc.forEach(function(x){$("l_"+x[0]).value=""});$("lres").className="empty";$("lres").textContent="Enter your costs and press Calculate."};
+$("scalc").onclick=function(){var a=+$("sa").value,b=+$("sb2").value;if(!(a>0)||!(b>=0)){$("sres").className="empty";$("sres").textContent="Enter a baseline above zero and a negotiated cost.";return}var s=a-b;$("sres").className="";$("sres").innerHTML='<div class="result" style="color:'+(s>=0?"var(--good)":"var(--bad)")+'">'+(s<0?"−":"")+fmt(Math.abs(s))+' ('+(s/a*100).toFixed(1)+'%)</div><p class="note">'+(s>=0?"Saving against baseline.":"The new cost is higher than the baseline.")+'</p>'};
+
+/* checklist */
+var docs=[["Proforma Invoice (PI)","Confirm supplier, item description, quantity, price and Incoterms."],["LC / payment terms","Verify terms against the approved purchase and bank requirements."],["Commercial Invoice","Check value, currency, parties and goods description."],["Packing List","Check packages, net and gross weight, dimensions."],["Bill of Lading / Air Waybill","Verify consignee, notify party, shipment details and freight terms."],["Certificate of Origin","Confirm whether required and the issuing authority."],["Insurance certificate","Check coverage and insured value where applicable."],["Product-specific permits","Confirm current requirements for the product and HS code."]];
+var ck=store("scm_c")||[];
+function cdraw(){$("cl").innerHTML=docs.map(function(d,i){return '<label class="check"><input type="checkbox" data-i="'+i+'"'+(ck[i]?" checked":"")+'><span><b>'+d[0]+'</b><small>'+d[1]+'</small></span></label>'}).join("");var n=ck.filter(Boolean).length;$("cp").textContent=n+" of "+docs.length+" checked";$("cbar").style.width=(n/docs.length*100)+"%"}
+$("cl").addEventListener("change",function(e){ck[+e.target.dataset.i]=e.target.checked;store("scm_c",ck);cdraw()});
+$("cclear").onclick=function(){ck=[];store("scm_c",ck);cdraw()};cdraw();
+
+/* templates */
+var tp=[["RFQ comparison","Supplier, specification, unit price, currency, Incoterm, lead time, payment terms, validity, remarks"],["Supplier evaluation","Supplier, quality, delivery, cost, service, compliance, risk, weighted score, decision"],["Shipment tracker","PO, supplier, shipment reference, ETD, ETA, current milestone, document status, owner, next action"],["Inventory tracker","SKU, item, opening stock, receipts, issues, closing stock, reorder point, lead time"]];
+$("tpl").innerHTML=tp.map(function(t,i){return '<div class="tile"><b>'+t[0]+'</b><span>'+t[1]+'</span><div class="row"><button class="g" data-t="'+i+'">Copy columns</button></div></div>'}).join("");
+$("tpl").addEventListener("click",function(e){var i=e.target.dataset.t;if(i!=null)copy(tp[i][1].split(", ").join("\t"))});
+
+/* language */
+var BN={"Home": "হোম", "Main site": "মূল সাইট", "Tools home": "টুলস হোম", "Quotations": "কোটেশন", "Suppliers": "সাপ্লায়ার", "Cost calculators": "খরচ ক্যালকুলেটর", "Import checklist": "আমদানি চেকলিস্ট", "Templates": "টেমপ্লেট", "Blog": "ব্লগ", "Theme": "থিম", "Practical tools for procurement and import work": "ক্রয় ও আমদানির কাজের জন্য ব্যবহারিক টুল", "Work out landed cost in BDT, score supplier quotations, rate suppliers and track import documents. Everything runs in your browser.": "টাকায় ল্যান্ডেড কস্ট হিসাব করুন, সাপ্লায়ারের কোটেশন স্কোর করুন, সাপ্লায়ার রেটিং দিন এবং আমদানির কাগজপত্র ট্র্যাক করুন। সবকিছু আপনার ব্রাউজারেই চলে।", "Search tools and templates": "টুল ও টেমপ্লেট খুঁজুন", "Landed cost calculator": "ল্যান্ডেড কস্ট ক্যালকুলেটর", "Add freight, duty and local charges to see cost per unit.": "ফ্রেইট, শুল্ক ও স্থানীয় খরচ যোগ করে প্রতি ইউনিটের খরচ দেখুন।", "Quotation scoring": "কোটেশন স্কোরিং", "Rank quotes by price, lead time and payment terms.": "দাম, ডেলিভারি সময় ও পেমেন্ট শর্ত অনুযায়ী কোটেশন সাজান।", "Supplier scorecard": "সাপ্লায়ার স্কোরকার্ড", "Weighted ratings for quality, delivery, cost and risk.": "মান, ডেলিভারি, খরচ ও ঝুঁকির ভারযুক্ত রেটিং।", "Import document checklist": "আমদানি কাগজপত্র চেকলিস্ট", "Tick off the papers each shipment needs. Progress is saved.": "প্রতিটি চালানের কাগজপত্র টিক দিন। অগ্রগতি সংরক্ষিত থাকে।", "Savings calculator": "সাশ্রয় ক্যালকুলেটর", "Measure negotiated savings against a baseline.": "দরকষাকষিতে কত সাশ্রয় হলো তা মাপুন।", "Copy column layouts for RFQs, shipments and stock.": "RFQ, চালান ও স্টকের কলাম বিন্যাস কপি করুন।", "Working principles": "কাজের নীতি", "Verify document consistency before submission. Compare total cost, not price alone. Track commitments with an owner and a due date. Keep supplier decisions evidence-based.": "জমা দেওয়ার আগে কাগজপত্রের সামঞ্জস্য যাচাই করুন। শুধু দাম নয়, মোট খরচ তুলনা করুন। প্রতিটি প্রতিশ্রুতির দায়িত্বপ্রাপ্ত ব্যক্তি ও সময়সীমা ঠিক রাখুন। সাপ্লায়ার নির্বাচন হোক প্রমাণভিত্তিক।", "Enter each supplier’s quote. Lower price and shorter lead time score higher; longer payment terms also help your cash flow. This is a decision aid, not an award recommendation.": "প্রতিটি সাপ্লায়ারের কোটেশন লিখুন। কম দাম ও কম ডেলিভারি সময়ে স্কোর বেশি হয়; দীর্ঘ বাকির মেয়াদও আপনার নগদ প্রবাহে সাহায্য করে। এটি সিদ্ধান্তে সহায়ক টুল, কাজ দেওয়ার সুপারিশ নয়।", "Price weight %": "দামের ভার %", "Lead time weight %": "ডেলিভারি সময়ের ভার %", "Payment terms weight %": "পেমেন্ট শর্তের ভার %", "Supplier": "সাপ্লায়ার", "Price (BDT)": "দাম (টাকা)", "Lead time (days)": "ডেলিভারি সময় (দিন)", "Credit (days)": "বাকি (দিন)", "Score": "স্কোর", "Add supplier": "সাপ্লায়ার যোগ করুন", "Score quotations": "কোটেশন স্কোর করুন", "Copy as CSV": "CSV কপি করুন", "Reset": "রিসেট", "Add at least two quotes with a price, then press Score quotations.": "কমপক্ষে দুটি কোটেশনে দাম লিখে “কোটেশন স্কোর করুন” চাপুন।", "Enter a price for at least two suppliers.": "কমপক্ষে দুইজন সাপ্লায়ারের দাম লিখুন।", "Set at least one weight above zero.": "অন্তত একটি ভার শূন্যের বেশি দিন।", "Supplier name": "সাপ্লায়ারের নাম", "Price": "দাম", "Lead time days": "ডেলিভারি সময় (দিন)", "Credit days": "বাকি (দিন)", "Remove row": "সারি মুছুন", "Remove supplier": "সাপ্লায়ার মুছুন", "Rate each supplier from 1 to 5. The weighted score uses the weights you set.": "প্রতিটি সাপ্লায়ারকে ১ থেকে ৫ রেটিং দিন। ভারযুক্ত স্কোর আপনার দেওয়া ভার অনুযায়ী হয়।", "Quality weight %": "মানের ভার %", "Delivery weight %": "ডেলিভারির ভার %", "Cost weight %": "খরচের ভার %", "Compliance and risk weight %": "সম্মতি ও ঝুঁকির ভার %", "Country": "দেশ", "Quality": "মান", "Delivery": "ডেলিভারি", "Cost": "খরচ", "Compliance and risk": "সম্মতি ও ঝুঁকি", "Clear list": "তালিকা মুছুন", "Weighted (of 5)": "ভারযুক্ত স্কোর (৫ এর মধ্যে)", "No suppliers yet. Add one above.": "এখনও কোনো সাপ্লায়ার নেই। উপরে যোগ করুন।", "Enter a supplier name": "সাপ্লায়ারের নাম লিখুন", "Early-stage estimates. Use actual quotes, current tax rules and your approved costing method for final decisions.": "প্রাথমিক পর্যায়ের আনুমানিক হিসাব। চূড়ান্ত সিদ্ধান্তে প্রকৃত কোটেশন, বর্তমান কর বিধি ও আপনার অনুমোদিত কস্টিং পদ্ধতি ব্যবহার করুন।", "Landed cost": "ল্যান্ডেড কস্ট", "Goods value (BDT)": "পণ্যের মূল্য (টাকা)", "Freight (BDT)": "ফ্রেইট (টাকা)", "Insurance (BDT)": "বিমা (টাকা)", "Duty and taxes (BDT)": "শুল্ক ও কর (টাকা)", "Port, clearing and transport (BDT)": "বন্দর, ক্লিয়ারিং ও পরিবহন (টাকা)", "Other charges (BDT)": "অন্যান্য খরচ (টাকা)", "Quantity (units)": "পরিমাণ (ইউনিট)", "Calculate": "হিসাব করুন", "Load example": "উদাহরণ দেখুন", "Enter your costs and press Calculate.": "আপনার খরচ লিখে “হিসাব করুন” চাপুন।", "Enter at least the goods value.": "অন্তত পণ্যের মূল্য লিখুন।", "Estimated total landed cost": "আনুমানিক মোট ল্যান্ডেড কস্ট", "Per unit:": "প্রতি ইউনিট:", "Add a quantity to see cost per unit.": "প্রতি ইউনিটের খরচ দেখতে পরিমাণ লিখুন।", "Goods": "পণ্য", "Freight": "ফ্রেইট", "Insurance": "বিমা", "Duty and taxes": "শুল্ক ও কর", "Port and local": "বন্দর ও স্থানীয়", "Other": "অন্যান্য", "Procurement savings": "ক্রয়ে সাশ্রয়", "Baseline cost (BDT)": "ভিত্তি খরচ (টাকা)", "Negotiated cost (BDT)": "দরকষাকষির পর খরচ (টাকা)", "Calculate savings": "সাশ্রয় হিসাব করুন", "Enter both costs to see the saving.": "সাশ্রয় দেখতে দুটি খরচই লিখুন।", "Enter a baseline above zero and a negotiated cost.": "শূন্যের বেশি একটি ভিত্তি খরচ ও দরকষাকষির পর খরচ লিখুন।", "Saving against baseline.": "ভিত্তি খরচের তুলনায় সাশ্রয়।", "The new cost is higher than the baseline.": "নতুন খরচ ভিত্তি খরচের চেয়ে বেশি।", "Actual requirements depend on the goods, country, payment terms, LC conditions and Bangladesh regulations. Confirm with your bank and C&F agent.": "প্রকৃত প্রয়োজনীয়তা নির্ভর করে পণ্য, দেশ, পেমেন্ট শর্ত, এলসি শর্ত ও বাংলাদেশের বিধিমালার ওপর। আপনার ব্যাংক ও সিঅ্যান্ডএফ এজেন্টের সঙ্গে নিশ্চিত করুন।", "Clear checklist": "চেকলিস্ট মুছুন", "Proforma Invoice (PI)": "প্রফরমা ইনভয়েস (PI)", "Confirm supplier, item description, quantity, price and Incoterms.": "সাপ্লায়ার, পণ্যের বিবরণ, পরিমাণ, দাম ও ইনকোটার্মস নিশ্চিত করুন।", "LC / payment terms": "এলসি / পেমেন্ট শর্ত", "Verify terms against the approved purchase and bank requirements.": "অনুমোদিত ক্রয় ও ব্যাংকের চাহিদার সঙ্গে শর্ত মিলিয়ে দেখুন।", "Commercial Invoice": "কমার্শিয়াল ইনভয়েস", "Check value, currency, parties and goods description.": "মূল্য, মুদ্রা, পক্ষ ও পণ্যের বিবরণ যাচাই করুন।", "Packing List": "প্যাকিং লিস্ট", "Check packages, net and gross weight, dimensions.": "প্যাকেজ, নিট ও গ্রস ওজন এবং মাপ যাচাই করুন।", "Bill of Lading / Air Waybill": "বিল অব লেডিং / এয়ার ওয়েবিল", "Verify consignee, notify party, shipment details and freight terms.": "কনসাইনি, নোটিফাই পার্টি, চালানের তথ্য ও ফ্রেইট শর্ত যাচাই করুন।", "Certificate of Origin": "সার্টিফিকেট অব অরিজিন", "Confirm whether required and the issuing authority.": "প্রয়োজন আছে কি না এবং ইস্যুকারী কর্তৃপক্ষ নিশ্চিত করুন।", "Insurance certificate": "বিমা সনদ", "Check coverage and insured value where applicable.": "প্রযোজ্য ক্ষেত্রে কভারেজ ও বিমাকৃত মূল্য যাচাই করুন।", "Product-specific permits": "পণ্যভিত্তিক অনুমতিপত্র", "Confirm current requirements for the product and HS code.": "পণ্য ও এইচএস কোডের জন্য বর্তমান প্রয়োজনীয়তা নিশ্চিত করুন।", "Copy a column layout, then paste it into your spreadsheet.": "একটি কলাম বিন্যাস কপি করে আপনার স্প্রেডশিটে পেস্ট করুন।", "RFQ comparison": "RFQ তুলনা", "Supplier evaluation": "সাপ্লায়ার মূল্যায়ন", "Shipment tracker": "চালান ট্র্যাকার", "Inventory tracker": "ইনভেন্টরি ট্র্যাকার", "Copy columns": "কলাম কপি করুন", "Copied": "কপি হয়েছে", "Copy failed": "কপি করা যায়নি", "Free browser tool. Figures are estimates only and not legal, customs, banking or regulatory advice. Please don’t enter confidential supplier, banking or shipment data.": "বিনামূল্যের ব্রাউজার টুল। হিসাবগুলো শুধু আনুমানিক; এটি আইনি, কাস্টমস, ব্যাংকিং বা নিয়ন্ত্রক পরামর্শ নয়। অনুগ্রহ করে গোপনীয় সাপ্লায়ার, ব্যাংক বা চালানের তথ্য লিখবেন না।", "Sections": "বিভাগ", "Switch light or dark theme": "লাইট বা ডার্ক থিম বদলান", "Sourcing HUB home": "Sourcing HUB হোম"};
+var LANG=store("scm_lang")||"en";
+function tr(s){if(LANG!=="bn")return s;var k=s.trim();if(!k)return s;var i=s.indexOf(k),lead=s.slice(0,i),trail=s.slice(i+k.length),v=BN[k],m;
+if(v==null){if(m=k.match(/^(\d+) of (\d+) checked$/))v=m[2]+"টির মধ্যে "+m[1]+"টি টিক দেওয়া হয়েছে";
+else if(m=k.match(/^Add-ons are (\d+)% on top of goods value\.$/))v="অতিরিক্ত খরচ পণ্যের মূল্যের ওপর "+m[1]+"%।";
+else if(m=k.match(/^Highest score: (.*)\. Check quality, compliance and total landed cost before awarding\.$/))v="সর্বোচ্চ স্কোর: "+m[1]+"। কাজ দেওয়ার আগে মান, সম্মতি ও মোট ল্যান্ডেড কস্ট যাচাই করুন।";
+else if((m=k.match(/^(.*?) (\d+%)$/))&&BN[m[1]])v=BN[m[1]]+" "+m[2]}
+if(v==null)v=k;return lead+v.replace(/BDT ([\d,]+)/g,"$1 টাকা")+trail}
+var rec=new WeakMap(),obs,pend=false;
+function apply(){obs.disconnect();
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode;return(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest("[data-nt]"))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}}),n,L=[];
+while(n=w.nextNode())L.push(n);
+L.forEach(function(n){var r=rec.get(n),src=(r&&n.nodeValue===r.t)?r.o:n.nodeValue,out=tr(src);rec.set(n,{o:src,t:out});if(n.nodeValue!==out)n.nodeValue=out});
+["placeholder","aria-label"].forEach(function(a){document.querySelectorAll("["+a+"]").forEach(function(e){var k="data-o-"+a,cur=e.getAttribute(a),o=e.getAttribute(k),t=e.getAttribute(k+"t"),src=(o!=null&&cur===t)?o:cur,out=tr(src);e.setAttribute(k,src);e.setAttribute(k+"t",out);if(cur!==out)e.setAttribute(a,out)})});
+document.documentElement.lang=LANG==="bn"?"bn":"en";$("lang").textContent=LANG==="bn"?"English":"বাংলা";
+obs.observe(document.body,{childList:true,subtree:true,characterData:true})}
+obs=new MutationObserver(function(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;apply()})});
+$("lang").onclick=function(){LANG=LANG==="bn"?"en":"bn";store("scm_lang",LANG);apply()};
+apply();
+</script>
+
+<!-- Sourcing HUB GA4 contact lead tracking -->
+<script>
+document.addEventListener('click', function (event) {
+  var link = event.target.closest('a[href]');
+  if (!link || typeof gtag !== 'function') return;
+
+  var href = (link.getAttribute('href') || '').toLowerCase();
+  var eventName = '';
+
+  if (href.indexOf('wa.me/') !== -1 || href.indexOf('whatsapp') !== -1) {
+    eventName = 'contact_whatsapp';
+  } else if (href.indexOf('mailto:') === 0) {
+    eventName = 'contact_email';
+  } else if (href.indexOf('tel:') === 0) {
+    eventName = 'contact_phone';
+  } else if (href.indexOf('linkedin.com') !== -1) {
+    eventName = 'contact_linkedin';
+  } else if (href.indexOf('facebook.com') !== -1) {
+    eventName = 'contact_facebook';
+  }
+
+  if (eventName) {
+    gtag('event', eventName, {
+      link_url: link.href,
+      link_text: (link.innerText || link.textContent || '').trim().slice(0, 100),
+      page_path: window.location.pathname
+    });
+  }
+});
+</script>
+
+</body>
+</html>
