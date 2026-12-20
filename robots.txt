@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lively-bread-8e97.sourcinghub.workers.dev/sitemap.xml
