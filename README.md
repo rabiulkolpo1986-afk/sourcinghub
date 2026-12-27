@@ -18,6 +18,7 @@ The website form currently uses browser `fetch` with `mode: no-cors`. The browse
 ## Deployment and safety
 
 - The AI Worker is a scaffold, not a verified live service. The chat interface is present in the staging homepage source, but it will not answer until the Worker API is correctly deployed and configured.
+- The Worker now forwards non-API requests to the Cloudflare Static Assets binding named `ASSETS`; without that binding it returns HTTP 503 for website routes. Configure the correct public asset directory and `ASSETS` binding before deployment. Do not point the asset directory at the repository root without reviewing which project files would become publicly accessible.
 - Do not deploy the Worker over the website until static asset serving, routing, secrets, bindings and preview tests are configured.
 - Required AI secret: `OPENAI_API_KEY` (Worker secret; never commit it).
 - Optional model variable: `OPENAI_MODEL` (defaults to `gpt-4.1-mini`).
