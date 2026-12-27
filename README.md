@@ -4,7 +4,7 @@ This repository contains the Sourcing HUB website source, the Google Sheets lead
 
 ## Current components
 
-- Static website: `index.html`, `tools.html`, `blog/`, CSS and image assets.
+- Static website: `index.html`, `tools.html`, `blog/`, CSS and image assets. The homepage source now includes a Bengali/English AI chat interface that sends questions to the same-origin `/api/chat` endpoint.
 - Website lead capture: the current `index.html` source posts enquiry JSON to the Google Apps Script Web App endpoint and is designed to write leads into the Google Sheet.
 - Google Apps Script receiver: `phase1/google-apps-script/Code.gs`; creates/uses the `Leads` sheet and records lead status.
 - AI API scaffold: `worker.js`; provides `GET /api/health`, `POST /api/chat` (OpenAI Responses API) and `POST /api/leads` (Cloudflare KV).
@@ -17,7 +17,7 @@ The website form currently uses browser `fetch` with `mode: no-cors`. The browse
 
 ## Deployment and safety
 
-- The AI Worker is a scaffold, not a verified live service.
+- The AI Worker is a scaffold, not a verified live service. The chat interface is present in the staging homepage source, but it will not answer until the Worker API is correctly deployed and configured.
 - Do not deploy the Worker over the website until static asset serving, routing, secrets, bindings and preview tests are configured.
 - Required AI secret: `OPENAI_API_KEY` (Worker secret; never commit it).
 - Optional model variable: `OPENAI_MODEL` (defaults to `gpt-4.1-mini`).
