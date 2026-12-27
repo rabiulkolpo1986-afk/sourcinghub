@@ -75,13 +75,16 @@ jobs:
               console.log("Staging health check passed.");
             });
           '
-          CHAT_RESPONSE=$(curl --fail --silent --show-error "$BASE_URL/api/chat" \
+          CHAT_HTTP_STATUS=$(curl --silent --show-error --output /tmp/chat-response.json --write-out "%{http_code}" "$BASE_URL/api/chat" \
             -H "Origin: $BASE_URL" -H "Content-Type: application/json" \
             --data '{"message":"Reply with a short greeting in Bengali."}')
-          printf "%s" "$CHAT_RESPONSE" | node -e '
-            let data=""; process.stdin.on("data", c => data += c); process.stdin.on("end", () => {
-              const result = JSON.parse(data);
-              if (typeof result.answer !== "string" || !result.answer.trim()) process.exit(1);
-              console.log("Staging AI chat smoke test passed; response received.");
-            });
+          node -e '
+            const fs = require("fs");
+            const result = JSON.parse(fs.readFileSync("/tmp/chat-response.json", "utf8"));
+            const status = Number(process.env.CHAT_HTTP_STATUS);
+            if (status !== 200 || typeof result.answer !== "string" || !result.answer.trim()) {
+              console.error("AI chat smoke test failed. HTTP status:", status, "Provider status:", result.provider_status || "n/a", "Error:", result.error || "No answer returned.");
+              process.exit(1);
+            }
+            console.log("Staging AI chat smoke test passed; response received.");
           '
