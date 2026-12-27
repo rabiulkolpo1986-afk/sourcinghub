@@ -44,6 +44,16 @@ export default {
     }
 
     const url = new URL(request.url);
+
+    // Serve the existing static website when a Cloudflare Static Assets binding is configured.
+    // API routes remain handled by this Worker; do not deploy until the ASSETS binding is verified.
+    if (!url.pathname.startsWith("/api/")) {
+      if (env.ASSETS && typeof env.ASSETS.fetch === "function") {
+        return env.ASSETS.fetch(request);
+      }
+      return json({ error: "Static assets binding is not configured." }, 503);
+    }
+
     if (request.method === "GET" && url.pathname === "/api/health") {
       return json({ ok: true, service: "Sourcing HUB AI Agent API", version: "0.1.0" }, 200, origin);
     }
