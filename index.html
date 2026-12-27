@@ -370,22 +370,30 @@ document.addEventListener('click', function (event) {
   var input=document.getElementById('sh-ai-input'),send=document.getElementById('sh-ai-send');
   var messages=document.getElementById('sh-ai-messages'),busy=false,lastSent=0;
   if(!launch||!panel||!form)return;
+  var isBn=(typeof LANG!=='undefined'&&LANG==='bn');
+  if(isBn){
+    launch.textContent='Sourcing HUB-কে জিজ্ঞাসা করুন';close.textContent='বন্ধ করুন';
+    document.getElementById('sh-ai-welcome').textContent='স্বাগতম! আপনার আমদানি, প্রকিউরমেন্ট বা গ্লোবাল সোর্সিং বিষয়ক প্রশ্ন লিখুন। পাসওয়ার্ড, OTP বা সংবেদনশীল ব্যক্তিগত তথ্য পাঠাবেন না।';
+    input.placeholder='আপনার প্রশ্ন লিখুন...';input.setAttribute('aria-label','আপনার প্রশ্ন');
+    send.textContent='পাঠান';
+    document.getElementById('sh-ai-note').textContent='AI-এর উত্তর যাচাই করে নিন। কাস্টমস, কর ও বাণিজ্যিক সিদ্ধান্তে যোগ্য ব্যক্তির পর্যালোচনা প্রয়োজন।';
+  }
   function openChat(open){panel.setAttribute('aria-hidden',open?'false':'true');launch.setAttribute('aria-expanded',open?'true':'false');if(open)input.focus();}
   function addMessage(text,kind){var el=document.createElement('div');el.className='sh-ai-msg '+kind;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el;}
   launch.addEventListener('click',function(){openChat(panel.getAttribute('aria-hidden')!=='false');});
   close.addEventListener('click',function(){openChat(false);});
   form.addEventListener('submit',async function(event){
     event.preventDefault();var message=input.value.trim();if(!message||busy)return;
-    if(Date.now()-lastSent<1500){addMessage('Please wait a moment before sending another question.','bot');return;}
+    if(Date.now()-lastSent<1500){addMessage('আরেকটি প্রশ্ন পাঠানোর আগে একটু অপেক্ষা করুন।','bot');return;}
     lastSent=Date.now();busy=true;send.disabled=true;addMessage(message,'user');input.value='';
-    var pending=addMessage('Preparing a response…','bot');
+    var pending=addMessage('উত্তর তৈরি হচ্ছে…','bot');
     try{
       var response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:message})});
       var data=await response.json().catch(function(){return {};});
       if(!response.ok)throw new Error(data.error||('Assistant service is unavailable (HTTP '+response.status+').'));
       pending.textContent=data.answer||'I could not prepare a response. Please try again.';
     }catch(error){
-      pending.textContent='The AI assistant is not connected yet. Please use WhatsApp or email for now. ('+(error.message||'Connection error')+')';
+      pending.textContent='AI Assistant এখনো সংযুক্ত হয়নি। আপাতত WhatsApp বা Email ব্যবহার করুন। ('+(error.message||'Connection error')+')';
     }finally{busy=false;send.disabled=false;input.focus();}
   });
   input.addEventListener('keydown',function(event){if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();form.requestSubmit();}});
