@@ -1,27 +1,30 @@
-# Sourcing HUB AI Agent — Phase 1 API scaffold
+# Sourcing HUB — Phase 1
 
-This repository scaffold provides a Cloudflare Worker API for the first Sourcing HUB assistant integration.
+This repository contains the Sourcing HUB website source, the Google Sheets lead-capture integration, and a separate Cloudflare Worker API scaffold for the AI assistant.
 
-## Current scope
-- `GET /api/health`: health check.
-- `POST /api/chat`: OpenAI Responses API-backed assistant with Sourcing HUB guardrails.
-- `POST /api/leads`: consent-based lead intake into Cloudflare KV.
-- No supplier award, purchase order, price commitment, payment or other commercial action is automated.
+## Current components
 
-## Required Cloudflare configuration
-1. Create a Worker and connect this repository (or deploy with Wrangler).
-2. Set secret `OPENAI_API_KEY` in Worker settings. Never place it in source code.
-3. Optionally set `OPENAI_MODEL` as a Worker variable (default: `gpt-4.1-mini`).
-4. Create a Cloudflare KV namespace and bind it to the Worker as `LEADS`.
-5. Add the exact production website origin to `ALLOWED_ORIGINS` in `worker.js`.
-6. Deploy and test `/api/health`, then chat and lead intake.
+- Static website: `index.html`, `tools.html`, `blog/`, CSS and image assets.
+- Website lead capture: the current `index.html` source posts enquiry JSON to the Google Apps Script Web App endpoint and is designed to write leads into the Google Sheet.
+- Google Apps Script receiver: `phase1/google-apps-script/Code.gs`; creates/uses the `Leads` sheet and records lead status.
+- AI API scaffold: `worker.js`; provides `GET /api/health`, `POST /api/chat` (OpenAI Responses API) and `POST /api/leads` (Cloudflare KV).
 
-## Important
-This is an API scaffold, not a live or deployed agent. The website UI has not yet been modified.
-Do not publish the lead form until the privacy notice, retention policy, access controls and KV binding
-have been reviewed. Add rate limiting / abuse protection before public launch. Restrict CORS to the
-confirmed production hostname.
+## Important architecture distinction
 
-## Existing website audit
-The supplied ZIP contains a static HTML/CSS website, GA4 tracking and a client-side enquiry builder
-that opens email or WhatsApp. It does not currently submit enquiries to a backend database.
+The website's current enquiry form submits directly to Google Apps Script. The Worker `/api/leads` route is a separate Cloudflare KV implementation; it is not the same database and is not currently the website form's destination. Keep Google Sheets as the Phase 1 lead system of record unless a deliberate migration is approved.
+
+The website form currently uses browser `fetch` with `mode: no-cors`. The browser therefore cannot read the Apps Script response. A success message in the page is not proof that a row was saved; confirm receipt in the Google Sheet.
+
+## Deployment and safety
+
+- The AI Worker is a scaffold, not a verified live service.
+- Do not deploy the Worker over the website until static asset serving, routing, secrets, bindings and preview tests are configured.
+- Required AI secret: `OPENAI_API_KEY` (Worker secret; never commit it).
+- Optional model variable: `OPENAI_MODEL` (defaults to `gpt-4.1-mini`).
+- The current Worker lead route additionally expects a KV namespace binding named `LEADS`; it is not the Google Sheets integration.
+- Add rate limiting, abuse controls, privacy notice and retention review before public AI/lead API launch.
+- Supplier selection, final quotations, HS-code/duty conclusions, purchase orders, payments and binding commercial commitments require human approval.
+
+## Branch policy
+
+Use `staging` for development and preview checks. Do not merge to `main` or change the production deployment without explicit approval and successful verification.
