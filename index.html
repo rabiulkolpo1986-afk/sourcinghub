@@ -70,6 +70,25 @@ footer{padding:1.5rem 0 calc(2rem + env(safe-area-inset-bottom,0px));color:var(-
 footer a{margin-right:1rem}
 @media (max-width:760px){.hero .w,.two,.form{grid-template-columns:1fr}.logobox{max-width:240px;order:-1}}
 </style>
+
+<style id="sourcing-hub-ai-chat-styles">
+#sh-ai-launcher{position:fixed;right:22px;bottom:22px;z-index:9998;border:0;border-radius:999px;background:#0a2a66;color:#fff;padding:14px 19px;font:600 15px/1.2 system-ui,sans-serif;box-shadow:0 8px 28px #0b1b3a35;cursor:pointer}
+#sh-ai-panel{position:fixed;right:22px;bottom:82px;z-index:9999;width:min(380px,calc(100vw - 28px));height:min(540px,calc(100dvh - 115px));background:#fff;color:#14213a;border:1px solid #d6e0ee;border-radius:18px;box-shadow:0 18px 60px #0b1b3a35;display:none;overflow:hidden;font:14px/1.5 system-ui,sans-serif}
+#sh-ai-panel[aria-hidden="false"]{display:flex;flex-direction:column}
+#sh-ai-head{background:#0a2a66;color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#sh-ai-head strong{font-size:15px}#sh-ai-head small{display:block;opacity:.82;font-size:11px}
+#sh-ai-close{background:transparent;border:1px solid #ffffff80;color:#fff;border-radius:8px;padding:5px 9px;cursor:pointer}
+#sh-ai-messages{flex:1;overflow:auto;padding:14px;background:#f5f7fb;display:flex;flex-direction:column;gap:10px}
+.sh-ai-msg{max-width:88%;padding:10px 12px;border-radius:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.sh-ai-msg.bot{background:#fff;border:1px solid #e0e6f0;align-self:flex-start}
+.sh-ai-msg.user{background:#dceaff;color:#10264a;align-self:flex-end}
+#sh-ai-form{padding:12px;border-top:1px solid #e0e6f0;display:flex;gap:8px;background:#fff}
+#sh-ai-input{min-width:0;flex:1;resize:none;max-height:100px;border:1px solid #cbd5e1;border-radius:10px;padding:10px;font:inherit}
+#sh-ai-send{border:0;border-radius:10px;background:#0a2a66;color:#fff;padding:0 14px;font-weight:600;cursor:pointer}
+#sh-ai-send:disabled{opacity:.55;cursor:not-allowed}
+#sh-ai-note{padding:0 12px 10px;background:#fff;color:#64748b;font-size:10px}
+@media(max-width:480px){#sh-ai-launcher{right:14px;bottom:14px}#sh-ai-panel{right:8px;bottom:72px;width:calc(100vw - 16px);height:min(600px,calc(100dvh - 90px))}}
+</style>
 </head>
 <body>
 <header><div class="w bar">
@@ -335,5 +354,42 @@ document.addEventListener('click', function (event) {
 });
 </script>
 
+
+<!-- Sourcing HUB AI assistant interface (requires the Phase 1 Worker API to be deployed) -->
+<button id="sh-ai-launcher" type="button" aria-controls="sh-ai-panel" aria-expanded="false">Ask Sourcing HUB</button>
+<section id="sh-ai-panel" role="dialog" aria-label="Sourcing HUB AI Assistant" aria-hidden="true">
+  <header id="sh-ai-head"><div><strong>Sourcing HUB Assistant</strong><small>Import • Procurement • Global Sourcing</small></div><button id="sh-ai-close" type="button" aria-label="Close chat">Close</button></header>
+  <div id="sh-ai-messages" aria-live="polite"><div class="sh-ai-msg bot" id="sh-ai-welcome">Hello! Share your import, procurement or sourcing question. Please do not send passwords, OTPs or sensitive personal information.</div></div>
+  <form id="sh-ai-form"><textarea id="sh-ai-input" rows="1" maxlength="4000" placeholder="Type your question..." aria-label="Your question" required></textarea><button id="sh-ai-send" type="submit">Send</button></form>
+  <div id="sh-ai-note">AI-generated guidance may need verification. Customs, tax and commercial decisions require qualified human review.</div>
+</section>
+<script id="sourcing-hub-ai-chat-script">
+(function(){
+  var launch=document.getElementById('sh-ai-launcher'),panel=document.getElementById('sh-ai-panel');
+  var close=document.getElementById('sh-ai-close'),form=document.getElementById('sh-ai-form');
+  var input=document.getElementById('sh-ai-input'),send=document.getElementById('sh-ai-send');
+  var messages=document.getElementById('sh-ai-messages'),busy=false,lastSent=0;
+  if(!launch||!panel||!form)return;
+  function openChat(open){panel.setAttribute('aria-hidden',open?'false':'true');launch.setAttribute('aria-expanded',open?'true':'false');if(open)input.focus();}
+  function addMessage(text,kind){var el=document.createElement('div');el.className='sh-ai-msg '+kind;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el;}
+  launch.addEventListener('click',function(){openChat(panel.getAttribute('aria-hidden')!=='false');});
+  close.addEventListener('click',function(){openChat(false);});
+  form.addEventListener('submit',async function(event){
+    event.preventDefault();var message=input.value.trim();if(!message||busy)return;
+    if(Date.now()-lastSent<1500){addMessage('Please wait a moment before sending another question.','bot');return;}
+    lastSent=Date.now();busy=true;send.disabled=true;addMessage(message,'user');input.value='';
+    var pending=addMessage('Preparing a response…','bot');
+    try{
+      var response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:message})});
+      var data=await response.json().catch(function(){return {};});
+      if(!response.ok)throw new Error(data.error||('Assistant service is unavailable (HTTP '+response.status+').'));
+      pending.textContent=data.answer||'I could not prepare a response. Please try again.';
+    }catch(error){
+      pending.textContent='The AI assistant is not connected yet. Please use WhatsApp or email for now. ('+(error.message||'Connection error')+')';
+    }finally{busy=false;send.disabled=false;input.focus();}
+  });
+  input.addEventListener('keydown',function(event){if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();form.requestSubmit();}});
+})();
+</script>
 </body>
 </html>
