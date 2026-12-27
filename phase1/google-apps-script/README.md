@@ -1,42 +1,27 @@
-# Sourcing HUB AI Agent — Phase 1 Lead Database
+# Sourcing HUB — Google Sheets Lead Database (Phase 1)
 
-## Current scope
-This folder contains the Google Apps Script receiver for website enquiries. It writes validated leads into a Google Sheet and initializes a Leads tab with a standard schema.
+## Purpose
+This folder contains the Google Apps Script receiver for website enquiries. It validates the submitted fields and writes each accepted enquiry to a Google Sheet named **Sourcing HUB — Lead Database**, in a tab named **Leads**.
 
-## Deploy the Google Sheet endpoint
-1. Sign in to the Google account that should own the Sourcing HUB lead database.
-2. Open https://script.google.com/ and create a **New project** named `Sourcing HUB Lead Capture`.
-3. Replace the editor contents with `Code.gs` from this folder.
-4. Save, then select **Deploy → New deployment → Web app**.
-5. Set **Execute as: Me** and **Who has access: Anyone**. Deploy and complete Google's authorization.
-6. Copy the Web app URL ending in `/exec`. Keep it private until it is connected to the website.
-7. Open the URL in a browser. It should return a JSON health response. On first valid submission, the script creates a spreadsheet called **Sourcing HUB — Lead Database** in the deploying Google account, with a **Leads** tab.
+## Current website-source integration
+The current repository version of `index.html` contains a POST integration to the Apps Script Web App endpoint. It sends these fields: name, company, email, phone, country, category, product, quantity, targetDate, details, source and website (honeypot). The browser uses `mode: no-cors`, so client-side code cannot inspect the Apps Script JSON response. Verify a submission by checking the Google Sheet for a new row.
 
-## Lead columns
+This describes the repository source. It does not prove that the latest source has been deployed to the public Cloudflare website.
+
+## Sheet columns
 Lead ID, Submitted At, Name, Company, Email, Phone, Country, Service Category, Product / Requirement, Quantity, Target Date, Details, Source, Status, Priority, Owner Notes.
 
-Default status is **New**. Update status manually to Contacted, Qualified, Quotation, Negotiation, Won, or Lost as work progresses.
+New leads receive status **New** and priority **Unreviewed**. The owner can later update status to Contacted, Qualified, Quotation, Negotiation, Won or Lost.
 
-## Important deployment/security notes
-- The public Web App endpoint is intentionally a simple intake endpoint. Add a Cloudflare Worker proxy with a server-side secret, origin controls and rate limiting before production use if spam becomes a concern.
-- Do not place OpenAI API keys, Google credentials, or other private secrets in website JavaScript or this repository.
-- The Apps Script endpoint is not yet connected to the live website. Do not change the Cloudflare production deployment until the endpoint has been deployed and tested.
-- This first version does not send email/WhatsApp notifications and does not use an AI model. Those are Phase 1 follow-on tasks after the sheet endpoint is confirmed.
+## Apps Script deployment
+The Web App should execute as the owning Google account. Its access policy must allow the website backend to submit enquiries. Keep the deployment URL out of public documentation where practical; never put Google credentials or OpenAI keys in website JavaScript or source control.
 
-## Test payload
-Send a POST request with JSON:
-```json
-{
-  "name": "Test User",
-  "company": "Example Importer",
-  "email": "test@example.com",
-  "phone": "+8801XXXXXXXXX",
-  "category": "Global Sourcing",
-  "product": "Ceramic raw material",
-  "quantity": "20 MT",
-  "details": "Test lead — please delete after verification.",
-  "source": "Website",
-  "website": ""
-}
-```
-Expected response: `ok: true` with a generated lead ID. Delete the test row afterwards.
+## Security and operations
+- The receiver includes basic field validation, a honeypot field and a script lock to reduce accidental duplicate write collisions.
+- A public Apps Script endpoint can still receive spam. Add server-side abuse controls / a protected proxy before expanding public traffic.
+- Review the privacy notice, data access, retention period and deletion process before collecting real customer data.
+- The Worker `/api/leads` route currently writes to Cloudflare KV and is a separate implementation. Do not treat it as connected to this Google Sheet.
+- This endpoint does not send email/WhatsApp notifications and does not invoke an AI model.
+
+## Health check
+A GET request to the deployed Web App should return JSON identifying the Sourcing HUB Lead API. A valid POST should return `ok: true` and a generated lead ID. Because the website uses `no-cors`, verify the saved row in Sheets rather than relying only on the browser message.
