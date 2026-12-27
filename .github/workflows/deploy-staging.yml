@@ -84,7 +84,7 @@ jobs:
             const result = JSON.parse(fs.readFileSync("/tmp/chat-response.json", "utf8"));
             const status = Number(process.env.CHAT_HTTP_STATUS);
             if (status !== 200 || typeof result.answer !== "string" || !result.answer.trim()) {
-              console.error("AI chat smoke test failed. HTTP status:", status, "Provider status:", result.provider_status || "n/a", "Error:", result.error || "No answer returned.");
+              console.error("AI chat smoke test failed. HTTP status:", status, "Provider status:", result.provider_status || "n/a", "Provider code:", result.provider_code || "n/a", "Provider type:", result.provider_type || "n/a", "Error:", result.error || "No answer returned.");
               process.exit(1);
             }
             console.log("Staging AI chat smoke test passed; response received.");
