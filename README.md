@@ -9,6 +9,15 @@ This repository contains the Sourcing HUB website source, the Google Sheets lead
 - Google Apps Script receiver: `phase1/google-apps-script/Code.gs`; creates/uses the `Leads` sheet and records lead status.
 - AI API scaffold: `worker.js`; provides `GET /api/health`, `POST /api/chat` (OpenAI Responses API) and `POST /api/leads` (Cloudflare KV).
 
+## Cloudflare Worker configuration
+
+- `wrangler.jsonc` configures the existing Worker entry point and binds the repository's root static site as `ASSETS`.
+- `.assetsignore` prevents repository documentation, GitHub workflow files, and the server-side Apps Script folder from being uploaded as public website assets.
+- Only `/api/*` requests are routed through the Worker first; normal website files remain static assets.
+- The chat endpoint requires the Cloudflare Worker secret `OPENAI_API_KEY`. `OPENAI_MODEL` is optional and defaults in code to `gpt-4.1-mini`.
+- The separate Worker `/api/leads` endpoint additionally requires a KV namespace binding named `LEADS`; the public website enquiry form still uses Google Apps Script and Google Sheets.
+- This repository configuration is prepared on `staging` only. A successful GitHub validation does not prove Cloudflare has deployed a preview or that its secrets and KV bindings are configured.
+
 ## Important architecture distinction
 
 The website's current enquiry form submits directly to Google Apps Script. The Worker `/api/leads` route is a separate Cloudflare KV implementation; it is not the same database and is not currently the website form's destination. Keep Google Sheets as the Phase 1 lead system of record unless a deliberate migration is approved.
