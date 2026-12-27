@@ -1,0 +1,7 @@
+# Keep repository and server-side implementation files out of public static assets.
+README.md
+worker.js
+wrangler.jsonc
+.assetsignore
+.github/
+phase1/
