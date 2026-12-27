@@ -1,4 +1,10 @@
-# Keep repository and server-side implementation files out of public static assets.
+# Keep repository metadata, temporary files, and server-side implementation out of public static assets.
+**/.git
+**/.git/**
+**/.wrangler
+**/.wrangler/**
+**/node_modules
+**/*.map
 README.md
 worker.js
 wrangler.jsonc
