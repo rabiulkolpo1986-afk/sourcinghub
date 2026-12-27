@@ -4,3 +4,5 @@ This file exists only to trigger the staging deployment workflow after the repos
 
 
 Staging deployment check: CORS allowlist includes https://sourcinghub-staging.sourcinghub.workers.dev. No credentials are stored in this file.
+
+Automated staging smoke test added: verifies /api/health and sends one minimal Bengali greeting to /api/chat after deployment. No API credentials or response text are written to the repository.
