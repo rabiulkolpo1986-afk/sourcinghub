@@ -79,7 +79,12 @@ export default {
         })
       });
       const result = await upstream.json();
-      if (!upstream.ok) return json({ error: "AI provider request failed.", provider_status: upstream.status }, 502, origin);
+      if (!upstream.ok) {
+        const providerError = result && result.error ? result.error : {};
+        return json({ error: "AI provider request failed.", provider_status: upstream.status,
+          provider_code: typeof providerError.code === "string" ? providerError.code : null,
+          provider_type: typeof providerError.type === "string" ? providerError.type : null }, 502, origin);
+      }
       const answer = (result.output || []).flatMap(x => x.content || []).filter(x => x.type === "output_text").map(x => x.text).join("\n");
       return json({ answer: answer || "I could not prepare a response. Please try again." }, 200, origin);
     }
