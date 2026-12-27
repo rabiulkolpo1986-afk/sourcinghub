@@ -21,6 +21,27 @@ jobs:
         with:
           node-version: 22
 
+      - name: Validate Cloudflare Worker configuration and asset exclusions
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          config = json.loads(Path("wrangler.jsonc").read_text(encoding="utf-8"))
+          assert config["name"] == "sourcinghub"
+          assert config["main"] == "./worker.js"
+          assert config["assets"]["directory"] == "."
+          assert config["assets"]["binding"] == "ASSETS"
+          assert "/api/*" in config["assets"]["run_worker_first"]
+
+          ignored = set(Path(".assetsignore").read_text(encoding="utf-8").splitlines())
+          required = {"README.md", "worker.js", "wrangler.jsonc", ".assetsignore", ".github/", "phase1/"}
+          missing = required - ignored
+          if missing:
+              raise SystemExit(f"Missing public-asset exclusions: {sorted(missing)}")
+          print("Cloudflare config and public-asset exclusions are valid.")
+          PY
+
       - name: Check Worker JavaScript syntax
         run: node --check worker.js
 
