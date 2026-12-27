@@ -1,6 +1,7 @@
 const ALLOWED_ORIGINS = new Set([
   "https://sourcinghub.sourchinghub.workers.dev",
-  "https://sourcinghub.sourcinghub.workers.dev"
+  "https://sourcinghub.sourcinghub.workers.dev",
+  "https://sourcinghub-staging.sourcinghub.workers.dev"
 ]);
 
 const SYSTEM_PROMPT = `You are the Sourcing HUB assistant for Bangladesh importers and procurement professionals.
