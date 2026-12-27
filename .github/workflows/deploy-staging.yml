@@ -78,6 +78,7 @@ jobs:
           CHAT_HTTP_STATUS=$(curl --silent --show-error --output /tmp/chat-response.json --write-out "%{http_code}" "$BASE_URL/api/chat" \
             -H "Origin: $BASE_URL" -H "Content-Type: application/json" \
             --data '{"message":"Reply with a short greeting in Bengali."}')
+          export CHAT_HTTP_STATUS
           node -e '
             const fs = require("fs");
             const result = JSON.parse(fs.readFileSync("/tmp/chat-response.json", "utf8"));
