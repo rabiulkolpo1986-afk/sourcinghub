@@ -61,6 +61,77 @@ export default {
     if (!origin) return json({ error: "Origin not allowed" }, 403);
     if (request.method !== "POST") return json({ error: "Method not allowed" }, 405, origin);
 
+    // Manual bKash ebook sales. Requires EBOOK_ORDERS (KV), EBOOK_FILES (private R2),
+    // and EBOOK_ADMIN_TOKEN (Worker secret). The PDF must never be placed in public assets.
+    if (url.pathname === "/api/ebook/order") {
+      if (!env.EBOOK_ORDERS) return json({ error: "Ebook order storage is not configured." }, 503, origin);
+      let body;
+      try { body = await request.json(); } catch { return json({ error: "Invalid JSON." }, 400, origin); }
+      const name = String(body.name || "").trim().slice(0, 120);
+      const phone = String(body.phone || "").trim().slice(0, 30);
+      const trx = String(body.trx || "").trim().replace(/\\s+/g, "").slice(0, 40);
+      const email = String(body.email || "").trim().slice(0, 160);
+      if (!name || !phone || !trx || !/^[A-Za-z0-9]{6,40}$/.test(trx)) {
+        return json({ error: "নাম, মোবাইল নম্বর এবং সঠিক Transaction ID দিন।" }, 400, origin);
+      }
+      const id = "SH-" + crypto.randomUUID().replace(/-/g, "").slice(0, 12).toUpperCase();
+      const record = { id, name, phone, trx_id: trx, email, amount: 199, currency: "BDT",
+        status: "pending", created_at: new Date().toISOString(), source: "ebook-page" };
+      await env.EBOOK_ORDERS.put("order:" + id, JSON.stringify(record), { expirationTtl: 60 * 60 * 24 * 120 });
+      return json({ ok: true, order_id: id, message: "Order submitted for manual payment verification." }, 201, origin);
+    }
+
+    if (url.pathname === "/api/ebook/admin") {
+      if (!env.EBOOK_ORDERS || !env.EBOOK_ADMIN_TOKEN) return json({ error: "Ebook admin is not configured." }, 503, origin);
+      if (request.headers.get("X-Admin-Token") !== env.EBOOK_ADMIN_TOKEN) return json({ error: "Unauthorized." }, 401, origin);
+      let body;
+      try { body = await request.json(); } catch { return json({ error: "Invalid JSON." }, 400, origin); }
+      if (body.action === "list") {
+        const keys = await env.EBOOK_ORDERS.list({ prefix: "order:", limit: 100 });
+        const orders = [];
+        for (const key of keys.keys) {
+          const value = await env.EBOOK_ORDERS.get(key.name, "json");
+          if (value) orders.push(value);
+        }
+        orders.sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+        return json({ ok: true, orders }, 200, origin);
+      }
+      if (body.action === "approve") {
+        if (!env.EBOOK_FILES) return json({ error: "Private ebook storage is not configured." }, 503, origin);
+        const id = String(body.order_id || "");
+        if (!/^SH-[A-F0-9]{12}$/.test(id)) return json({ error: "Invalid order ID." }, 400, origin);
+        const key = "order:" + id;
+        const order = await env.EBOOK_ORDERS.get(key, "json");
+        if (!order) return json({ error: "Order not found." }, 404, origin);
+        if (order.status === "approved" && order.download_path) return json({ ok: true, download_path: order.download_path }, 200, origin);
+        const token = Array.from(crypto.getRandomValues(new Uint8Array(24)), x => x.toString(16).padStart(2, "0")).join("");
+        const expires = Date.now() + 48 * 60 * 60 * 1000;
+        await env.EBOOK_ORDERS.put("download:" + token, JSON.stringify({ order_id: id, expires }), { expirationTtl: 48 * 60 * 60 });
+        order.status = "approved";
+        order.approved_at = new Date().toISOString();
+        order.download_path = "/api/ebook/download?token=" + token;
+        await env.EBOOK_ORDERS.put(key, JSON.stringify(order), { expirationTtl: 60 * 60 * 24 * 120 });
+        return json({ ok: true, download_path: order.download_path }, 200, origin);
+      }
+      return json({ error: "Unknown admin action." }, 400, origin);
+    }
+
+    if (request.method === "GET" && url.pathname === "/api/ebook/download") {
+      if (!env.EBOOK_ORDERS || !env.EBOOK_FILES) return new Response("Download service is not configured.", { status: 503 });
+      const token = String(url.searchParams.get("token") || "");
+      if (!/^[a-f0-9]{48}$/.test(token)) return new Response("Invalid or expired download link.", { status: 403 });
+      const grant = await env.EBOOK_ORDERS.get("download:" + token, "json");
+      if (!grant || grant.expires < Date.now()) return new Response("Invalid or expired download link.", { status: 403 });
+      const object = await env.EBOOK_FILES.get("ebooks/import-documentation-master-guide.pdf");
+      if (!object) return new Response("Ebook file is not available yet.", { status: 404 });
+      const headers = new Headers();
+      object.writeHttpMetadata(headers);
+      headers.set("content-type", "application/pdf");
+      headers.set("content-disposition", 'attachment; filename="Sourcing-HUB-Import-Documentation-Master-Guide.pdf"');
+      headers.set("cache-control", "private, no-store");
+      return new Response(object.body, { headers });
+    }
+
     if (url.pathname === "/api/chat") {
       if (!env.OPENAI_API_KEY) return json({ error: "AI service is not configured yet." }, 503, origin);
       let body;
