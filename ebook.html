@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Import Documentation Master Guide | Sourcing HUB</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:#f3f6fa;color:#17243a;line-height:1.6}.wrap{max-width:760px;margin:36px auto;padding:18px}.card{background:#fff;border:1px solid #dce4ef;border-radius:18px;padding:28px;box-shadow:0 10px 35px #12213a0c}.brand{font-weight:800;color:#12345b;letter-spacing:.04em}.price{font-size:32px;font-weight:800;color:#0c6a52}.muted{color:#5d6b7d}.number{font-size:22px;font-weight:800;letter-spacing:.04em;background:#f1f6fb;padding:10px 14px;border-radius:10px;display:inline-block}.step{padding:12px 0;border-bottom:1px solid #e8edf3}label{display:block;font-weight:650;margin:13px 0 5px}input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit}button{margin-top:18px;background:#12345b;color:white;border:0;border-radius:10px;padding:13px 18px;font:inherit;font-weight:700;cursor:pointer;width:100%}button:disabled{opacity:.6}#status{margin-top:14px;font-weight:650}.fine{font-size:13px;color:#687789}a{color:#12345b}
+</style>
+</head>
+<body><main class="wrap"><section class="card">
+<div class="brand">SOURCING HUB · SOURCE. PROCURE. GROW.</div>
+<h1>Import Documentation Master Guide</h1>
+<p class="muted">বাংলাদেশের আমদানিকারক, Commercial ও Supply Chain পেশাজীবীদের জন্য ব্যবহারিক Import Documentation Guide (PDF)।</p>
+<div class="price">৳১৯৯</div>
+<div class="step"><b>১. bKash Send Money করুন</b><p>Personal bKash নম্বর: <span class="number">01723478792</span></p><p class="fine">Send Money amount: ৳১৯৯। Payment করার পর Transaction ID নিচের ফর্মে দিন।</p></div>
+<div class="step"><b>২. পেমেন্টের তথ্য জমা দিন</b>
+<form id="orderForm">
+<label for="name">আপনার নাম</label><input id="name" name="name" maxlength="120" required>
+<label for="phone">যে নম্বর থেকে bKash করেছেন</label><input id="phone" name="phone" inputmode="tel" maxlength="30" required>
+<label for="trx">bKash Transaction ID</label><input id="trx" name="trx" maxlength="40" required>
+<label for="email">ইমেইল (ঐচ্ছিক)</label><input id="email" name="email" type="email" maxlength="160">
+<button id="submit" type="submit">পেমেন্ট যাচাইয়ের জন্য জমা দিন</button>
+</form><div id="status" role="status"></div>
+<p class="fine">আপনার তথ্য জমা দেওয়ার পর Sourcing HUB ম্যানুয়ালি পেমেন্ট যাচাই করবে। যাচাই সম্পন্ন হলে ডাউনলোড লিংক দেখানো হবে/যোগাযোগ করা হবে। ভুল বা ভুয়া Transaction ID দিলে অর্ডার অনুমোদিত হবে না।</p>
+</div>
+<p class="fine">প্রশ্নের জন্য WhatsApp: <a href="https://wa.me/8801723478792">+8801723478792</a> · sourchinghub@gmail.com</p>
+</section></main>
+<script>
+const form=document.getElementById('orderForm'),statusBox=document.getElementById('status'),button=document.getElementById('submit');
+form.addEventListener('submit',async e=>{e.preventDefault();button.disabled=true;statusBox.textContent='তথ্য জমা হচ্ছে...';const data=Object.fromEntries(new FormData(form).entries());try{const r=await fetch('/api/ebook/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const j=await r.json();if(!r.ok)throw new Error(j.error||'জমা দেওয়া যায়নি');statusBox.textContent='আপনার অনুরোধ জমা হয়েছে। Order ID: '+j.order_id+'। পেমেন্ট যাচাইয়ের পর ডাউনলোড অনুমোদন করা হবে।';form.reset()}catch(err){statusBox.textContent=err.message+' অনুগ্রহ করে WhatsApp-এ যোগাযোগ করুন।'}finally{button.disabled=false}});
+</script></body></html>
