@@ -90,9 +90,13 @@ export default {
       if (!name || !phone || !trx || !/^[A-Za-z0-9]{6,40}$/.test(trx)) {
         return json({ error: "নাম, মোবাইল নম্বর এবং সঠিক Transaction ID দিন।" }, 400, origin);
       }
+      // Reject a Transaction ID that has already been submitted for another order.
+      const existingOrderId = await env.EBOOK_ORDERS.get("trx:" + trx);
+      if (existingOrderId) return json({ error: "এই Transaction ID দিয়ে আগেই একটি অর্ডার জমা হয়েছে। প্রয়োজনে WhatsApp-এ যোগাযোগ করুন।" }, 409, origin);
       const id = "SH-" + crypto.randomUUID().replace(/-/g, "").slice(0, 12).toUpperCase();
       const record = { id, name, phone, trx_id: trx, email, amount: 199, currency: "BDT",
         status: "pending", created_at: new Date().toISOString(), source: "ebook-page" };
+      await env.EBOOK_ORDERS.put("trx:" + trx, id, { expirationTtl: 60 * 60 * 24 * 120 });
       await env.EBOOK_ORDERS.put("order:" + id, JSON.stringify(record), { expirationTtl: 60 * 60 * 24 * 120 });
       return json({ ok: true, order_id: id, message: "Order submitted for manual payment verification." }, 201, origin);
     }
