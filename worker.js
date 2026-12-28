@@ -85,7 +85,7 @@ export default {
       try { body = await request.json(); } catch { return json({ error: "Invalid JSON." }, 400, origin); }
       const name = String(body.name || "").trim().slice(0, 120);
       const phone = String(body.phone || "").trim().slice(0, 30);
-      const trx = String(body.trx || "").trim().replace(/\\s+/g, "").slice(0, 40);
+      const trx = String(body.trx || "").trim().replace(/\s+/g, "").slice(0, 40);
       const email = String(body.email || "").trim().slice(0, 160);
       if (!name || !phone || !trx || !/^[A-Za-z0-9]{6,40}$/.test(trx)) {
         return json({ error: "নাম, মোবাইল নম্বর এবং সঠিক Transaction ID দিন।" }, 400, origin);
