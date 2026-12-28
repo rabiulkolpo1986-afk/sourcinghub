@@ -58,6 +58,22 @@ export default {
     if (request.method === "GET" && url.pathname === "/api/health") {
       return json({ ok: true, service: "Sourcing HUB AI Agent API", version: "0.1.0" }, 200, origin);
     }
+    if (request.method === "GET" && url.pathname === "/api/ebook/download") {
+      if (!env.EBOOK_ORDERS || !env.EBOOK_FILES) return new Response("Download service is not configured.", { status: 503 });
+      const token = String(url.searchParams.get("token") || "");
+      if (!/^[a-f0-9]{48}$/.test(token)) return new Response("Invalid or expired download link.", { status: 403 });
+      const grant = await env.EBOOK_ORDERS.get("download:" + token, "json");
+      if (!grant || grant.expires < Date.now()) return new Response("Invalid or expired download link.", { status: 403 });
+      const object = await env.EBOOK_FILES.get("ebooks/import-documentation-master-guide.pdf");
+      if (!object) return new Response("Ebook file is not available yet.", { status: 404 });
+      const headers = new Headers();
+      object.writeHttpMetadata(headers);
+      headers.set("content-type", "application/pdf");
+      headers.set("content-disposition", 'attachment; filename="Sourcing-HUB-Import-Documentation-Master-Guide.pdf"');
+      headers.set("cache-control", "private, no-store");
+      return new Response(object.body, { headers });
+    }
+
     if (!origin) return json({ error: "Origin not allowed" }, 403);
     if (request.method !== "POST") return json({ error: "Method not allowed" }, 405, origin);
 
@@ -114,22 +130,6 @@ export default {
         return json({ ok: true, download_path: order.download_path }, 200, origin);
       }
       return json({ error: "Unknown admin action." }, 400, origin);
-    }
-
-    if (request.method === "GET" && url.pathname === "/api/ebook/download") {
-      if (!env.EBOOK_ORDERS || !env.EBOOK_FILES) return new Response("Download service is not configured.", { status: 503 });
-      const token = String(url.searchParams.get("token") || "");
-      if (!/^[a-f0-9]{48}$/.test(token)) return new Response("Invalid or expired download link.", { status: 403 });
-      const grant = await env.EBOOK_ORDERS.get("download:" + token, "json");
-      if (!grant || grant.expires < Date.now()) return new Response("Invalid or expired download link.", { status: 403 });
-      const object = await env.EBOOK_FILES.get("ebooks/import-documentation-master-guide.pdf");
-      if (!object) return new Response("Ebook file is not available yet.", { status: 404 });
-      const headers = new Headers();
-      object.writeHttpMetadata(headers);
-      headers.set("content-type", "application/pdf");
-      headers.set("content-disposition", 'attachment; filename="Sourcing-HUB-Import-Documentation-Master-Guide.pdf"');
-      headers.set("cache-control", "private, no-store");
-      return new Response(object.body, { headers });
     }
 
     if (url.pathname === "/api/chat") {
