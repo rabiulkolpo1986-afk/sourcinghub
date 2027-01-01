@@ -1,0 +1,20 @@
+Cost Component,Supplier A,Supplier B,Supplier C,Currency/Basis,Source/Attachment
+Product grade,,,,,
+Quantity MT,,,,,
+Quoted unit price,,,,,
+Goods value,,,,,Actual quotation
+Incoterm and named port,,,,,Incoterms 2020
+Ocean freight to Chattogram,,,,,Freight quote / confirm CFR inclusion
+Marine insurance,,,,,Insurance quote; CFR does not require seller to procure insurance
+Customs duty,,,,,Confirm current tariff and classification with licensed C&F
+Regulatory duty,,,,,If applicable; verify current tariff
+Supplementary duty,,,,,If applicable; verify current tariff
+VAT,,,,,Confirm applicable tax base and rate
+Advance tax / AIT,,,,,If applicable; verify current rules
+Port / terminal charges,,,,,Actual tariff or invoice
+C&F / handling,,,,,Service quotation
+Bank / LC charges,,,,,Bank schedule
+Inland transport,,,,,Transport quotation
+Other documented costs,,,,,Describe
+Total landed cost,,,,,Sum actual documented costs
+Landed cost per MT,,,,,Total landed cost / quantity
