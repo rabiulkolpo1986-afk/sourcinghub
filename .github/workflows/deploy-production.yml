@@ -48,6 +48,6 @@ jobs:
       - name: Verify production ebook page
         run: |
           set -euo pipefail
-          curl --fail --silent --show-error https://sourcinghub.sourchinghub.workers.dev/ebook-manual.html -o /tmp/ebook-manual.html
+          curl --fail --silent --show-error https://sourcinghub.sourcinghub.workers.dev/ebook-manual.html -o /tmp/ebook-manual.html
           grep -q "Import Documentation Master Guide" /tmp/ebook-manual.html
           echo "Production ebook page is responding and contains the expected title."
