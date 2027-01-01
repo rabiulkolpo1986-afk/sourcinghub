@@ -1,0 +1,12 @@
+Evaluation Criterion,Weight %,Supplier A Score 1-5,A Weighted Score,Supplier B Score 1-5,B Weighted Score,Supplier C Score 1-5,C Weighted Score,Evidence/Rationale
+Technical compliance,30,,,,,,,
+Quality system and traceability,15,,,,,,,
+Commercial competitiveness,20,,,,,,,
+Delivery and logistics,15,,,,,,,
+Business verification,10,,,,,,,
+Communication and service,10,,,,,,,
+TOTAL,100,,,,,,,
+Risk ID,Risk Category,Risk Description,Likelihood 1-5,Impact 1-5,Risk Score,Mitigation/Control,Owner,Due Date,Status
+R-001,,,,,,,,,
+R-002,,,,,,,,,
+R-003,,,,,,,,,
