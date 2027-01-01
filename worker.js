@@ -44,6 +44,12 @@ export default {
     }
 
     const url = new URL(request.url);
+
+    // Serve public website pages and files through Workers Static Assets.
+    if (request.method === "GET" && !url.pathname.startsWith("/api/")) {
+      return env.ASSETS.fetch(request);
+    }
+
     if (request.method === "GET" && url.pathname === "/api/health") {
       return json({ ok: true, service: "Sourcing HUB AI Agent API", version: "0.1.0" }, 200, origin);
     }
