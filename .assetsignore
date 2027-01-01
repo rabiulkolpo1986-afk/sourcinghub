@@ -1,0 +1,9 @@
+# Keep repository and deployment internals out of public static assets
+.git/
+.wrangler/
+.github/
+phase1/
+README.md
+wrangler.jsonc
+worker.js
+.assetsignore
