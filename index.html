@@ -42,6 +42,14 @@ nav a:hover{background:rgba(255,255,255,.14)}
 .hero{background:var(--brand);color:var(--brand-ink);padding:3rem 0 3.5rem}
 .hero .w{display:grid;gap:2rem;grid-template-columns:1.25fr 1fr;align-items:center}
 .hero p{font-size:1.15rem;max-width:52ch;opacity:.92}
+.resource-spotlight{margin:0 0 1.35rem;max-width:620px}
+.resource-spotlight-link{display:grid;gap:.2rem;text-decoration:none;background:#fff;color:#102a49;border:2px solid #78c8ec;border-radius:12px;padding:.85rem 1rem;box-shadow:0 8px 24px rgba(0,0,0,.14)}
+.resource-spotlight-link:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(0,0,0,.2)}
+.resource-pill{display:inline-block;width:max-content;background:#e3f5ec;color:#17683e;border-radius:30px;padding:.12rem .55rem;font:700 .68rem "Bricolage Grotesque",sans-serif;letter-spacing:.1em}
+.resource-spotlight-link strong{font:700 1.12rem "Bricolage Grotesque","Hind Siliguri",sans-serif}
+.resource-spotlight-link>span:not(.resource-pill){font-size:.9rem;line-height:1.4;color:#42546b}
+.resource-spotlight-link .resource-cta{font-weight:700;color:#087b52;margin-top:.15rem}
+
 .row{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.4rem}
 .logobox{background:#fff;border-radius:14px;padding:.8rem;justify-self:center;max-width:340px}
 .logobox img{display:block;width:100%;height:auto}
@@ -84,6 +92,14 @@ footer a{margin-right:1rem}
 <main>
 <div class="hero" id="home"><div class="w">
 <div>
+<div class="resource-spotlight" role="region" aria-label="Free procurement templates">
+<a href="/resources.html" class="resource-spotlight-link">
+<span class="resource-pill">FREE DOWNLOADS</span>
+<strong data-bn="ফ্রি প্রকিউরমেন্ট টেমপ্লেট ডাউনলোড করুন">Free Procurement Templates</strong>
+<span data-bn="Supplier Comparison, RFQ, Landed Cost, Import Checklist এবং আরও টুলস এক জায়গায়।">Download Supplier Comparison, RFQ, Landed Cost, Import Checklist and more practical tools.</span>
+<span class="resource-cta" data-bn="এখনই ডাউনলোড করুন →">Explore &amp; Download →</span>
+</a>
+</div>
 <h1 data-bn="ইন্ডাস্ট্রিয়াল সোর্সিং, গ্লোবাল প্রকিউরমেন্ট ও ইমপোর্ট সল্যুশনস">For Every Bangladeshi Importer. Global Sourcing. Practical Import Solutions.</h1>
 <p data-bn="Sourcing HUB শুধু উৎপাদনকারী প্রতিষ্ঠানের জন্য নয়—বাংলাদেশের সব ধরনের Importer, Trader, Distributor ও Business-এর জন্য Global Sourcing, Procurement এবং Import Operations Support নিয়ে কাজ করে।">Sourcing HUB works for Bangladeshi importers across industries—not only manufacturers. Get support with global supplier sourcing, procurement coordination, import documentation, shipment processes and industrial requirements.</p>
 <div class="row"><a class="btn" href="#contact" data-bn="কোটেশন চাই">Request a Quote</a><a class="btn o" href="#process" data-bn="আমাদের সেবাসমূহ">Our Services</a></div>
