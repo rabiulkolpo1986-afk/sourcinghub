@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Hind+Siliguri:wght@400;500;600&display=swap">
 <style>
 :root{--bg:#f2f6fb;--surface:#fff;--ink:#0f1b33;--muted:#55657f;--line:#d6e0ee;--brand:#0a2a66;--brand-ink:#fff;--accent:#2f9e44;--accent-ink:#fff;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#0b1426;--surface:#121e36;--ink:#e6edf8;--muted:#98a8c4;--line:#26385a;--brand:#7db2ff;--brand-ink:#06142e;--accent:#5fd37a;--accent-ink:#06201a;color-scheme:dark}}
+
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -77,6 +77,44 @@ textarea{min-height:110px;resize:vertical}
 footer{padding:1.5rem 0 calc(2rem + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
 footer a{margin-right:1rem}
 @media (max-width:760px){.hero .w,.two,.form{grid-template-columns:1fr}.logobox{max-width:240px;order:-1}}
+
+/* Homepage visual refresh: consistent brand palette and clearer first fold */
+:root{color-scheme:light;--bg:#f4f7fc;--surface:#fff;--ink:#10213d;--muted:#52627b;--line:#dce5f0;--brand:#092653;--brand-ink:#fff;--accent:#20a36b;--accent-ink:#fff}
+header{background:#071d42;color:#fff;box-shadow:0 3px 16px rgba(4,20,48,.18)}
+.bar{gap:1rem;padding:.7rem 0}
+.logo{font-size:1.18rem}
+nav{gap:.15rem}
+nav a{font-size:.92rem;padding:.42rem .58rem;border-radius:7px}
+nav a:hover{background:rgba(255,255,255,.13)}
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 82% 15%,rgba(39,112,194,.42),transparent 36%),linear-gradient(125deg,#071d42 0%,#0b3970 58%,#075985 100%);padding:4.2rem 0 4.5rem}
+.hero .w{grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:3rem}
+.hero h1{max-width:16ch;font-size:clamp(2.45rem,5vw,4rem);line-height:1.08;letter-spacing:-.035em;margin:0 0 1.15rem;color:#fff}
+.hero p{max-width:56ch;font-size:1.12rem;line-height:1.75;color:#e6f0ff}
+.hero .row{margin-top:1.7rem}
+.hero .btn{padding:.78rem 1.25rem;box-shadow:0 7px 18px rgba(0,0,0,.14)}
+.hero .btn.o{border-color:rgba(255,255,255,.7);color:#fff}
+.logobox{max-width:390px;width:100%;padding:1.25rem;border:1px solid rgba(255,255,255,.55);border-radius:24px;box-shadow:0 22px 55px rgba(0,0,0,.22)}
+.logobox img{border-radius:12px}
+.spotlights{padding:1.6rem 0;background:#edf3fa;border-bottom:1px solid #dce5f0}
+.spotlight-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;align-items:stretch}
+.resource-spotlight,.ebook-spotlight{margin:0;max-width:none;height:100%}
+.resource-spotlight-link,.ebook-spotlight-link{height:100%;min-height:142px;align-content:center;transition:transform .18s ease,box-shadow .18s ease}
+.resource-spotlight-link:hover,.ebook-spotlight-link:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(10,35,70,.16)}
+.ebook-spotlight-link{grid-template-columns:112px 1fr}
+.ebook-spotlight-link img{width:112px;height:112px;object-fit:cover}
+section{padding:3.6rem 0}
+.card{box-shadow:0 5px 18px rgba(12,37,72,.045);border-left-width:4px}
+@media(max-width:760px){
+ .hero{padding:2.8rem 0 3rem}
+ .hero .w{grid-template-columns:1fr;gap:1.8rem}
+ .hero h1{font-size:clamp(2.25rem,10vw,3.25rem);max-width:18ch}
+ .logobox{order:2;max-width:260px}
+ .spotlight-grid{grid-template-columns:1fr;gap:.85rem}
+ .spotlights{padding:1.1rem 0}
+ .resource-spotlight-link,.ebook-spotlight-link{min-height:unset}
+ nav{order:3;flex-basis:100%}
+}
+
 </style>
 </head>
 <body>
@@ -92,6 +130,14 @@ footer a{margin-right:1rem}
 <main>
 <div class="hero" id="home"><div class="w">
 <div>
+<h1 data-bn="ইন্ডাস্ট্রিয়াল সোর্সিং, গ্লোবাল প্রকিউরমেন্ট ও ইমপোর্ট সল্যুশনস">For Every Bangladeshi Importer. Global Sourcing. Practical Import Solutions.</h1>
+<p data-bn="Sourcing HUB শুধু উৎপাদনকারী প্রতিষ্ঠানের জন্য নয়—বাংলাদেশের সব ধরনের Importer, Trader, Distributor ও Business-এর জন্য Global Sourcing, Procurement এবং Import Operations Support নিয়ে কাজ করে।">Sourcing HUB works for Bangladeshi importers across industries—not only manufacturers. Get support with global supplier sourcing, procurement coordination, import documentation, shipment processes and industrial requirements.</p>
+<div class="row"><a class="btn" href="#contact" data-bn="কোটেশন চাই">Request a Quote</a><a class="btn o" href="#process" data-bn="আমাদের সেবাসমূহ">Our Services</a></div>
+</div>
+<div class="logobox"><img src="/logo.png" width="700" height="700" alt="Sourcing HUB: Source, Procure, Grow"></div>
+</div></div>
+
+<section class="spotlights"><div class="w spotlight-grid">
 <div class="resource-spotlight" role="region" aria-label="Free procurement templates">
 <a href="/resources.html" class="resource-spotlight-link">
 <span class="resource-pill">FREE DOWNLOADS</span>
@@ -101,12 +147,8 @@ footer a{margin-right:1rem}
 </a>
 </div>
 <div class="ebook-spotlight" role="region" aria-label="Import documentation ebook"><a href="/ebook-manual.html" class="ebook-spotlight-link"><img src="https://github.com/user-attachments/assets/9a27b128-37f8-4c98-8953-5a99224430b6" alt="সঠিক কাগজ, সঠিক সময়ে ইবুক কভার"><span><strong data-bn="সঠিক কাগজ, সঠিক সময়ে – Import Documentation Master Guide">সঠিক কাগজ, সঠিক সময়ে – Import Documentation Master Guide</strong><br><span class="ebook-price" data-bn="মূল্য ৳১৯৯">Price: ৳১৯৯</span><br><span class="ebook-cta" data-bn="বিস্তারিত দেখুন ও কিনুন →">View Details &amp; Buy →</span></span></a></div>
-<h1 data-bn="ইন্ডাস্ট্রিয়াল সোর্সিং, গ্লোবাল প্রকিউরমেন্ট ও ইমপোর্ট সল্যুশনস">For Every Bangladeshi Importer. Global Sourcing. Practical Import Solutions.</h1>
-<p data-bn="Sourcing HUB শুধু উৎপাদনকারী প্রতিষ্ঠানের জন্য নয়—বাংলাদেশের সব ধরনের Importer, Trader, Distributor ও Business-এর জন্য Global Sourcing, Procurement এবং Import Operations Support নিয়ে কাজ করে।">Sourcing HUB works for Bangladeshi importers across industries—not only manufacturers. Get support with global supplier sourcing, procurement coordination, import documentation, shipment processes and industrial requirements.</p>
-<div class="row"><a class="btn" href="#contact" data-bn="কোটেশন চাই">Request a Quote</a><a class="btn o" href="#process" data-bn="আমাদের সেবাসমূহ">Our Services</a></div>
-</div>
-<div class="logobox"><img src="/logo.png" width="700" height="700" alt="Sourcing HUB: Source, Procure, Grow"></div>
-</div></div>
+
+</div></section>
 
 <section id="products"><div class="w">
 <h2 data-bn="ইন্ডাস্ট্রিয়াল পণ্য ও সল্যুশনস">Industrial Products &amp; Solutions</h2>
